@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDEN PDS 학부모용 매뉴얼</title>
+<style>
+  :root{
+    --navy:#0f1b33; --navy2:#16264a; --navy3:#1d3460;
+    --gold:#d4af37; --gold-soft:#e8cd72; --gold-dim:#9c8330;
+    --ink:#e9edf5; --muted:#9fb0cc; --line:rgba(212,175,55,.22);
+    --card:rgba(255,255,255,.035); --card2:rgba(255,255,255,.06);
+    --blue:rgba(100,170,255,.12); --blue-b:rgba(100,170,255,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    background:radial-gradient(1200px 700px at 50% -10%,#1a2c52 0%,var(--navy) 55%) fixed;
+    color:var(--ink); line-height:1.7; padding:0 0 80px;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+
+  header{text-align:center;padding:64px 20px 40px}
+  .badge{display:inline-block;font-size:.8rem;letter-spacing:.28em;color:var(--gold);
+    border:1px solid var(--line);border-radius:30px;padding:7px 18px;margin-bottom:22px}
+  h1{font-size:2.5rem;font-weight:800;letter-spacing:-.5px;
+    background:linear-gradient(180deg,#fff,#c9d4e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--gold-soft);font-size:1.05rem;margin-top:10px;font-weight:600}
+  .tagline{color:var(--muted);font-size:.98rem;margin-top:8px;line-height:1.8}
+  .link{margin-top:22px;display:inline-flex;gap:8px;align-items:center;
+    background:rgba(212,175,55,.1);border:1px solid var(--line);border-radius:10px;
+    padding:11px 18px;font-size:.9rem;color:var(--ink);word-break:break-all}
+  .link a{color:var(--gold-soft);text-decoration:none;font-weight:600}
+
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:34px 0 10px}
+  .toc a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:.92rem;
+    transition:.2s;font-weight:600}
+  .toc a:hover{background:var(--card2);border-color:var(--gold);transform:translateY(-2px)}
+  .toc .n{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;
+    background:linear-gradient(135deg,var(--gold),var(--gold-dim));color:var(--navy);
+    border-radius:8px;font-weight:800;font-size:.85rem}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:34px 34px 30px;margin-top:24px;scroll-margin-top:20px}
+  .sh{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:18px;
+    border-bottom:1px solid var(--line)}
+  .sh .num{display:flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;
+    background:linear-gradient(135deg,var(--gold),var(--gold-dim));color:var(--navy);
+    border-radius:11px;font-weight:800;font-size:1.2rem}
+  .sh h2{font-size:1.45rem;font-weight:800;letter-spacing:-.3px}
+
+  h3{font-size:1.05rem;color:var(--gold-soft);margin:22px 0 10px;font-weight:700;
+    display:flex;align-items:center;gap:8px}
+  h3::before{content:'';display:inline-block;width:4px;height:16px;background:var(--gold);
+    border-radius:2px;flex:none}
+
+  p{color:#d4ddee;margin:10px 0}
+  .muted{color:var(--muted);font-size:.92rem}
+
+  ol,ul{margin:12px 0 12px 4px;padding-left:22px}
+  li{margin:7px 0;color:#d4ddee}
+  li::marker{color:var(--gold)}
+  strong{color:#fff;font-weight:700}
+
+  .note{background:linear-gradient(90deg,rgba(212,175,55,.1),rgba(212,175,55,.03));
+    border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0}
+  .note strong{color:var(--gold-soft)}
+
+  .tip{background:var(--blue);border-left:3px solid var(--blue-b);
+    border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0;color:#c8dcf8}
+  .tip strong{color:#a8c8f8}
+
+  /* 리포트 카드 */
+  .report-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+  .rcard{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .rcard .icon{font-size:1.6rem;margin-bottom:8px}
+  .rcard .label{color:var(--gold-soft);font-weight:700;font-size:.95rem;margin-bottom:6px}
+  .rcard .desc{color:#d4ddee;font-size:.88rem;line-height:1.6}
+
+  /* 그래프 미리보기 */
+  .graph-preview{background:var(--navy2);border:1px solid var(--line);border-radius:14px;
+    padding:22px;margin:16px 0}
+  .graph-preview .gtitle{color:var(--gold-soft);font-weight:700;font-size:.95rem;margin-bottom:16px}
+  .bars{display:flex;align-items:flex-end;gap:6px;height:80px}
+  .bar{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--gold),var(--gold-dim));
+    opacity:.7;transition:.3s}
+  .bar:nth-child(odd){opacity:.4}
+  .bar:last-child{opacity:1}
+  .graph-preview .caption{color:var(--muted);font-size:.82rem;margin-top:10px;text-align:center}
+
+  /* 타임라인 미리보기 */
+  .timeline{margin:16px 0}
+  .titem{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .titem:last-child{border-bottom:none}
+  .titem .dot{width:10px;height:10px;background:var(--gold);border-radius:50%;flex:none;margin-top:6px}
+  .titem .date{color:var(--muted);font-size:.82rem;white-space:nowrap;min-width:62px;margin-top:2px}
+  .titem .comment{color:#d4ddee;font-size:.9rem;line-height:1.6}
+  .titem .badge2{display:inline-block;background:rgba(80,200,130,.15);border:1px solid rgba(80,200,130,.4);
+    color:#80e0a8;border-radius:6px;padding:2px 8px;font-size:.78rem;font-weight:700;margin-left:8px}
+
+  .faq{background:var(--navy2);border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;margin:12px 0}
+  .faq .q{color:var(--gold-soft);font-weight:700;margin-bottom:6px}
+  .faq .a{color:#d4ddee;font-size:.95rem}
+
+  footer{text-align:center;margin-top:50px;color:var(--muted);font-size:.85rem}
+  footer .b{color:var(--gold-soft);font-weight:700}
+
+  @media(max-width:560px){
+    h1{font-size:2rem}
+    section{padding:26px 20px}
+    .sh h2{font-size:1.2rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="badge">E D E N &nbsp; P D S &nbsp; G U I D E</div>
+    <h1>EDEN PDS 학부모 매뉴얼</h1>
+    <div class="sub">이든관리형학습센터 · 학부모용</div>
+    <p class="tagline">자녀의 순공시간 추이와 멘토 선생님의 코멘트를 데이터로 확인하실 수 있습니다.</p>
+    <div class="link">🔗 <a href="https://metastudy25.github.io/eden-pds-planner/" target="_blank">metastudy25.github.io/eden-pds-planner</a></div>
+
+    <nav class="toc">
+      <a href="#s1"><span class="n">1</span>로그인</a>
+      <a href="#s2"><span class="n">2</span>리포트 화면</a>
+      <a href="#s3"><span class="n">3</span>자주 묻는 질문</a>
+    </nav>
+  </header>
+
+  <!-- 1 -->
+  <section id="s1">
+    <div class="sh"><div class="num">1</div><h2>로그인하기</h2></div>
+    <ol>
+      <li>위 주소를 휴대폰이나 컴퓨터 브라우저에서 엽니다.</li>
+      <li>멘토 선생님(학원)이 알려준 <strong>아이디</strong>와 <strong>비밀번호</strong>를 입력하고 <strong>"로그인"</strong>을 누릅니다.</li>
+      <li>로그인하면 자동으로 자녀의 리포트 화면이 보입니다. <strong>별도로 누를 메뉴는 없습니다.</strong></li>
+    </ol>
+    <div class="tip"><strong>📱 홈 화면에 추가하면 편해요!</strong><br>휴대폰 브라우저 메뉴에서 <strong>"홈 화면에 추가"</strong>를 해두면 앱처럼 아이콘을 눌러 바로 들어올 수 있습니다.</div>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <div class="sh"><div class="num">2</div><h2>리포트 화면 보는 법</h2></div>
+    <p>화면 상단에 자녀의 <strong>이름 · 시험일 · D-Day · 최근 30일 평균 순공시간</strong>이 표시됩니다.</p>
+
+    <div class="report-cards">
+      <div class="rcard">
+        <div class="icon">📈</div>
+        <div class="label">순공시간 추이</div>
+        <div class="desc">최근 30일 동안 자녀가 기록한 실제 순공시간을 매일 선 그래프로 확인</div>
+      </div>
+      <div class="rcard">
+        <div class="icon">💬</div>
+        <div class="label">멘토 코멘트 타임라인</div>
+        <div class="desc">멘토 선생님이 매일 점검 후 남긴 코멘트를 최신순으로 확인</div>
+      </div>
+    </div>
+
+    <h3>순공시간 추이 그래프</h3>
+    <p>자녀가 일간 PDS에 기록한 "실제 순공시간"이 날짜별로 그래프에 쌓입니다. 자녀가 일간 PDS를 충실히 작성할수록 더 정확한 그래프가 됩니다.</p>
+    <div class="graph-preview">
+      <div class="gtitle">순공시간 추이 (최근 30일) — 예시</div>
+      <div class="bars">
+        <div class="bar" style="height:45%"></div>
+        <div class="bar" style="height:60%"></div>
+        <div class="bar" style="height:50%"></div>
+        <div class="bar" style="height:70%"></div>
+        <div class="bar" style="height:55%"></div>
+        <div class="bar" style="height:80%"></div>
+        <div class="bar" style="height:65%"></div>
+        <div class="bar" style="height:90%"></div>
+        <div class="bar" style="height:75%"></div>
+        <div class="bar" style="height:100%"></div>
+      </div>
+      <div class="caption">막대가 높을수록 그날 순공시간이 많습니다</div>
+    </div>
+
+    <h3>멘토 코멘트 타임라인</h3>
+    <p>멘토 선생님이 매일 1:1 점검 후 남긴 코멘트가 최신순으로 모여 보입니다. 코멘트가 있다는 것은 그날 멘토 선생님이 직접 확인하고 서명을 마쳤다는 뜻입니다.</p>
+    <div class="timeline">
+      <div class="titem">
+        <div class="dot"></div>
+        <div>
+          <div class="date">6월 17일</div>
+          <div class="comment">수학 실수 유형이 줄고 있어요. 메타Pro 확인 습관이 자리잡히고 있습니다. <span class="badge2">점검완료</span></div>
+        </div>
+      </div>
+      <div class="titem">
+        <div class="dot"></div>
+        <div>
+          <div class="date">6월 16일</div>
+          <div class="comment">영어 순공 2시간 달성! EDEN_VOC PASS 연속 5일째입니다. <span class="badge2">점검완료</span></div>
+        </div>
+      </div>
+      <div class="titem">
+        <div class="dot"></div>
+        <div>
+          <div class="date">6월 15일</div>
+          <div class="comment">컨디션이 좋지 않았지만 계획의 80%를 채웠습니다. 내일 더 힘내봐요. <span class="badge2">점검완료</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="muted">※ 위 예시는 설명용입니다. 실제 화면에서는 자녀의 코멘트가 표시됩니다.</p>
+
+    <div class="note"><strong>학부모 화면은 보기 전용입니다.</strong><br>자녀의 계획·실행 내용을 직접 입력하거나 수정하는 기능은 없습니다.</div>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <div class="sh"><div class="num">3</div><h2>자주 묻는 질문</h2></div>
+    <div class="faq"><div class="q">Q. 화면에 "연계된 학생이 없습니다"라고 나와요.</div><div class="a">학부모 계정이 자녀 계정과 연결되지 않은 상태입니다. 담당 멘토(학원)에게 계정 연결을 요청해주세요.</div></div>
+    <div class="faq"><div class="q">Q. 그래프에 아무것도 안 나와요.</div><div class="a">자녀가 아직 일간 PDS에 순공시간을 기록하지 않은 기간입니다. 자녀에게 매일 일간 PDS 작성을 챙겨주세요.</div></div>
+    <div class="faq"><div class="q">Q. 멘토 코멘트가 안 보여요.</div><div class="a">아직 멘토 선생님이 그날 점검·서명을 하지 않은 상태입니다. 점검이 끝나면 자동으로 나타납니다.</div></div>
+    <div class="faq"><div class="q">Q. 직접 입력하거나 수정할 수 있는 게 있나요?</div><div class="a">학부모 화면은 보기 전용입니다. 자녀의 계획·실행 내용을 직접 입력하거나 고칠 수는 없습니다.</div></div>
+    <div class="faq"><div class="q">Q. 비밀번호를 잊어버렸어요.</div><div class="a">담당 멘토(학원)에게 말씀드려서 새 계정 정보를 받아주세요.</div></div>
+  </section>
+
+  <footer>
+    <p><span class="b">EDEN PDS</span> · 이든관리형학습센터 학부모 매뉴얼</p>
+    <p style="margin-top:6px">미사이든학원 · 미사강변대로 80 그린프라자 7층 · 010-8442-2817</p>
+  </footer>
+
+</div>
+</body>
+</html>
